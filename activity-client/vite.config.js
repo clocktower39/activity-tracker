@@ -52,7 +52,9 @@ export default defineConfig(({ mode }) => {
         workbox: {
           // API responses are never the app shell: opening the calendar feed
           // link in a browser must download the .ics, not show the SPA.
-          navigateFallbackDenylist: [/^\/api\//],
+          // /__preview_auth is the preview gate's sign-in link: it must reach
+          // nginx so the gate can set its cookie (no such path on the live site).
+          navigateFallbackDenylist: [/^\/api\//, /^\/__preview_auth/],
         },
         manifest: {
           name: "Activity Tracker",
